@@ -69,6 +69,36 @@ LIMIT 10;
 ### DB 조회·선택
 
 ```sql
+
+-- 모든 테이블 조회 --
+SELECT table_schema, table_name
+FROM information_schema.tables
+WHERE table_schema = 'public'
+ORDER BY table_name;
+
+
+-- 모든 테이블과 컬럼 조회 --
+SELECT table_name, column_name, data_type
+FROM information_schema.columns
+WHERE table_schema = 'public'
+ORDER BY table_name, ordinal_position;
+
+
+-- 특정 테이블의 모든 컬럼 조회
+SELECT column_name, data_type
+FROM information_schema.columns
+WHERE table_schema = 'public'
+AND table_name = 'userbasic'
+ORDER BY ordinal_position;
+
+
+-- 특정 테이블의 실제 데이터 조회 --
+SELECT * FROM public.userbasic;
+
+```
+
+
+```sql
 SHOW DATABASES;               -- MySQL / MariaDB: DB 목록
 CREATE DATABASE school
     CHARACTER SET utf8mb4;
